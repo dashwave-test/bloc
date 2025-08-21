@@ -5,3 +5,4 @@ bloc:
     - avoid_public_fields
     - prefer_file_naming_conventions
     - prefer_void_public_cubit_methods
+    - use_emit_synchronously
