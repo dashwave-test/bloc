@@ -6,3 +6,4 @@ export 'prefer_bloc.dart';
 export 'prefer_cubit.dart';
 export 'prefer_file_naming_conventions.dart';
 export 'prefer_void_public_cubit_methods.dart';
+export 'use_emit_synchronously.dart';

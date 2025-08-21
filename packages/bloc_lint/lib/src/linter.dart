@@ -24,6 +24,7 @@ final allRules = <String, LintRuleBuilder>{
   PreferCubit.rule: PreferCubit.new,
   PreferFileNamingConventions.rule: PreferFileNamingConventions.new,
   PreferVoidPublicCubitMethods.rule: PreferVoidPublicCubitMethods.new,
+  UseEmitSynchronously.rule: UseEmitSynchronously.new,
 };
 
 /// {@template linter}
