@@ -1,0 +1,27 @@
+---
+title: emit_after_async_gap
+description: Avoid using emit across async gaps without checking if the instance is closed.
+---
+
+import EmitAfterAsyncGapBadSnippet from '../../../components/lint-rules/emit_after_async_gap/BadSnippet.mdx';
+import EmitAfterAsyncGapGoodSnippet from '../../../components/lint-rules/emit_after_async_gap/GoodSnippet.astro';
+
+# emit_after_async_gap
+
+## Rule
+
+**DO** check if the instance is closed before calling `emit` after an async gap.
+
+## Description
+
+When using `emit` after an async gap (like after an `await`), you should check if the instance is still active by checking the `isClosed` property. This is similar to the Flutter rule `use_build_context_synchronously` which requires checking `mounted` before using a `BuildContext` after an async gap.
+
+If you don't check `isClosed` before calling `emit` after an async gap, you might try to emit a state on a closed bloc/cubit, which will throw a `StateError`.
+
+## Bad
+
+<EmitAfterAsyncGapBadSnippet />
+
+## Good
+
+<EmitAfterAsyncGapGoodSnippet />

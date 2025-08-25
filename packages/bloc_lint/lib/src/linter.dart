@@ -20,6 +20,7 @@ final allRules = <String, LintRuleBuilder>{
   AvoidFlutterImports.rule: AvoidFlutterImports.new,
   AvoidPublicBlocMethods.rule: AvoidPublicBlocMethods.new,
   AvoidPublicFields.rule: AvoidPublicFields.new,
+  EmitAfterAsyncGap.rule: EmitAfterAsyncGap.new,
   PreferBloc.rule: PreferBloc.new,
   PreferCubit.rule: PreferCubit.new,
   PreferFileNamingConventions.rule: PreferFileNamingConventions.new,
