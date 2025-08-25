@@ -1,7 +1,14 @@
-bloc:
+include: package:bloc_lint/all.yaml
+
+linter:
   rules:
-    - avoid_flutter_imports
-    - avoid_public_bloc_methods
-    - avoid_public_fields
-    - prefer_file_naming_conventions
-    - prefer_void_public_cubit_methods
+    # Error Rules
+    avoid_build_context_extensions: error
+    avoid_flutter_imports: error
+    avoid_public_bloc_methods: error
+    avoid_public_fields: error
+    emit_after_async_gap: warning
+    prefer_bloc: error
+    prefer_cubit: error
+    prefer_file_naming_conventions: error
+    prefer_void_public_cubit_methods: error

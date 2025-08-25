@@ -1,0 +1,23 @@
+```dart
+class CounterBloc extends Bloc<CounterEvent, int> {
+  CounterBloc() : super(0) {
+    on<CounterEvent>((event, emit) async {
+      await Future.delayed(Duration(seconds: 1));
+      if (!isClosed) {
+        emit(state + 1); // Good: checking isClosed before emit
+      }
+    });
+  }
+}
+
+class CounterCubit extends Cubit<int> {
+  CounterCubit() : super(0);
+
+  Future<void> increment() async {
+    await Future.delayed(Duration(seconds: 1));
+    if (!isClosed) {
+      emit(state + 1); // Good: checking isClosed before emit
+    }
+  }
+}
+```
