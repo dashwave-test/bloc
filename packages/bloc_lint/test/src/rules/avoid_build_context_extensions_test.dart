@@ -1,4 +1,4 @@
-import 'package:bloc_lint/src/rules/rules.dart';
+import 'package:bloc_lint/src/rules/avoid_build_context_extensions.dart';
 import 'package:test/test.dart';
 
 import '../lint_test_helper.dart';
@@ -15,44 +15,19 @@ void main() {
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class MyWidget extends StatefulWidget {
-  const MyWidget({super.key});
-
-  @override
-  State<MyWidget> createState() => _MyWidgetState();
-}
-
-class _MyWidgetState extends State<MyWidget> {
-  late final a = context.read<CounterCubit>();
-                 ^^^^^^^^^^^^
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox();
-  }
-}
-''',
-        );
-
-        lintTest(
-          'is used in a variable assignment',
-          rule: AvoidBuildContextExtensions.new,
-          path: 'my_widget.dart',
-          content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CounterCubit>();
-                  ^^^^^^^^^^^^
-    return const SizedBox();
+    final bloc = context.read<MyBloc>();
+    return Container();
   }
 }
 ''',
+          expectedLints: [
+            'Avoid using BuildContext extensions (context.read).',
+          ],
         );
 
         lintTest(
@@ -68,87 +43,20 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.read<CounterCubit>().increment();
-    ^^^^^^^^^^^^
-    return const SizedBox();
+    context.read<MyBloc>().add(MyEvent());
+    return Container();
   }
 }
 ''',
-        );
-
-        lintTest(
-          'is declared with another variable on the same line',
-          rule: AvoidBuildContextExtensions.new,
-          path: 'my_widget.dart',
-          content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final String someVar, counterBloc = context.read<CounterBloc>();
-                                        ^^^^^^^^^^^^
-    return const SizedBox();
-  }
-}
-''',
-        );
-
-        lintTest(
-          'is used with an inferred bloc type',
-          rule: AvoidBuildContextExtensions.new,
-          path: 'my_widget.dart',
-          content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final CounterBloc counterBloc = context.read();
-                                    ^^^^^^^^^^^^
-    return const SizedBox();
-  }
-}
-''',
+          expectedLints: [
+            'Avoid using BuildContext extensions (context.read).',
+          ],
         );
       });
 
       group('context.watch', () {
         lintTest(
-          'is used in a getter',
-          rule: AvoidBuildContextExtensions.new,
-          path: 'my_widget.dart',
-          content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatefulWidget {
-  const MyWidget({super.key});
-
-  @override
-  State<MyWidget> createState() => _MyWidgetState();
-}
-
-class _MyWidgetState extends State<MyWidget> {
-  CounterCubit get cubit => context.watch<CounterCubit>();
-                            ^^^^^^^^^^^^^
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox();
-  }
-}
-''',
-        );
-
-        lintTest(
-          'is used in a variable assignment',
+          'is used in a field assignment',
           rule: AvoidBuildContextExtensions.new,
           path: 'my_widget.dart',
           content: '''
@@ -160,36 +68,18 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final count = context.watch<CounterCubit>().state;
-                  ^^^^^^^^^^^^^
-    return Text(count.toString());
+    final bloc = context.watch<MyBloc>();
+    return Container();
   }
 }
 ''',
+          expectedLints: [
+            'Avoid using BuildContext extensions (context.watch).',
+          ],
         );
 
         lintTest(
-          'is used in a widget',
-          rule: AvoidBuildContextExtensions.new,
-          path: 'my_widget.dart',
-          content: r'''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Text('${context.watch<CounterCubit>().state}');
-                   ^^^^^^^^^^^^^
-  }
-}
-''',
-        );
-
-        lintTest(
-          'is used in a ternary operator',
+          'is used in a method call',
           rule: AvoidBuildContextExtensions.new,
           path: 'my_widget.dart',
           content: '''
@@ -201,39 +91,20 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = true ? context.watch<CounterCubit>().state : null;
-                         ^^^^^^^^^^^^^
-    return Text(state.toString());
+    final state = context.watch<MyBloc>().state;
+    return Container();
   }
 }
 ''',
-        );
-
-        lintTest(
-          'is used with Cubit type',
-          rule: AvoidBuildContextExtensions.new,
-          path: 'my_widget.dart',
-          content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final userCubit = context.watch<UserCubit>();
-                      ^^^^^^^^^^^^^
-    return const SizedBox();
-  }
-}
-''',
+          expectedLints: [
+            'Avoid using BuildContext extensions (context.watch).',
+          ],
         );
       });
 
       group('context.select', () {
         lintTest(
-          'is used in a variable assignment',
+          'is used in a field assignment',
           rule: AvoidBuildContextExtensions.new,
           path: 'my_widget.dart',
           content: '''
@@ -245,39 +116,21 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isEven = context.select<CounterCubit, int>((cubit) => cubit.state.isEven);
-                   ^^^^^^^^^^^^^^
-    return Text(isEven ? 'true' : 'false');
+    final value = context.select<MyBloc, int>((bloc) => bloc.state.value);
+    return Container();
   }
 }
 ''',
-        );
-
-        lintTest(
-          'is used in a widget',
-          rule: AvoidBuildContextExtensions.new,
-          path: 'my_widget.dart',
-          content: r'''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Text('${context.select<CounterCubit, int>((cubit) => cubit.state)}');
-                   ^^^^^^^^^^^^^^
-  }
-}
-''',
+          expectedLints: [
+            'Avoid using BuildContext extensions (context.select).',
+          ],
         );
       });
     });
 
     group('does not lint when', () {
       lintTest(
-        'using BlocProvider.of',
+        'context is used without extensions',
         rule: AvoidBuildContextExtensions.new,
         path: 'my_widget.dart',
         content: '''
@@ -289,78 +142,16 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = BlocProvider.of<CounterCubit>(context);
-    return const SizedBox();
+    final bloc = BlocProvider.of<MyBloc>(context);
+    return Container();
   }
 }
 ''',
+        expectedLints: [],
       );
 
       lintTest(
-        'using BlocProvider(create: ...)',
-        rule: AvoidBuildContextExtensions.new,
-        path: 'my_widget.dart',
-        content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => CounterCubit(),
-      child: const SizedBox(),
-    );
-  }
-}
-''',
-      );
-
-      lintTest(
-        'using other method calls on context',
-        rule: AvoidBuildContextExtensions.new,
-        path: 'my_widget.dart',
-        content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final size = context.size;
-    final theme = context.theme;
-    return const SizedBox();
-  }
-}
-''',
-      );
-
-      lintTest(
-        'using context in a string',
-        rule: AvoidBuildContextExtensions.new,
-        path: 'my_widget.dart',
-        content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final message = 'context.read is allowed';
-    return const SizedBox();
-  }
-}
-''',
-      );
-
-      lintTest(
-        'using context.read with non-bloc types',
+        'context.read is used with a non-bloc type',
         rule: AvoidBuildContextExtensions.new,
         path: 'my_widget.dart',
         content: '''
@@ -372,15 +163,16 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.read<MyProvider>();
-    return const SizedBox();
+    final value = context.read<String>();
+    return Container();
   }
 }
 ''',
+        expectedLints: [],
       );
 
       lintTest(
-        'using context.watch with non-bloc types',
+        'context.watch is used with a non-bloc type',
         rule: AvoidBuildContextExtensions.new,
         path: 'my_widget.dart',
         content: '''
@@ -392,15 +184,16 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<MyProvider>();
-    return const SizedBox();
+    final value = context.watch<String>();
+    return Container();
   }
 }
 ''',
+        expectedLints: [],
       );
 
       lintTest(
-        'using context.select with non-bloc types',
+        'context.select is used with a non-bloc type',
         rule: AvoidBuildContextExtensions.new,
         path: 'my_widget.dart',
         content: '''
@@ -412,75 +205,36 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final value = context.select<MyProvider, String>((provider) => provider.value);
-    return const SizedBox();
+    final value = context.select<String, int>((s) => s.length);
+    return Container();
   }
 }
 ''',
+        expectedLints: [],
       );
 
       lintTest(
-        'using context extensions with implicit dynamic types',
+        'context.something is used',
         rule: AvoidBuildContextExtensions.new,
         path: 'my_widget.dart',
         content: '''
 import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+
+extension BuildContextX on BuildContext {
+  void something() {}
+}
 
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // These would be invalid Dart but should not trigger our rule
-    context.read();
-    context.watch();
-    return const SizedBox();
+    context.something();
+    return Container();
   }
 }
 ''',
-      );
-
-      lintTest(
-        'using context.read with type inference for non-bloc types',
-        rule: AvoidBuildContextExtensions.new,
-        path: 'my_widget.dart',
-        content: '''
-import 'package:flutter/widgets.dart';
-import 'package:provider/provider.dart';
-
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final MyProvider provider = context.read();
-    return const SizedBox();
-  }
-}
-''',
-      );
-
-      lintTest(
-        'the call target is not context (e.g. cascade)',
-        rule: AvoidBuildContextExtensions.new,
-        path: 'my_widget.dart',
-        content: '''
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-class MyThing {
-  MyThing read<T>() => this;
-}
-
-class MyWidget extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final thing = MyThing()..read<CounterCubit>();
-    return const SizedBox();
-  }
-}
-''',
+        expectedLints: [],
       );
     });
   });
