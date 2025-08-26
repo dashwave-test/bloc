@@ -2,12 +2,14 @@ import 'package:bloc_lint/bloc_lint.dart';
 import 'package:collection/collection.dart';
 
 /// {@template avoid_build_context_extensions}
-/// The avoid_build_context_extensions lint rule.
+/// The avoid_build_context_extensions lint rule. This rule warns developers when they
+/// are using BuildContext extensions (context.read, context.watch, context.select)
+/// instead of the recommended explicit methods.
 /// {@endtemplate}
 class AvoidBuildContextExtensions extends LintRule {
   /// {@macro avoid_build_context_extensions}
   AvoidBuildContextExtensions([Severity? severity])
-    : super(name: rule, severity: severity ?? Severity.warning);
+    : super(name: rule, severity: severity ?? Severity.error);
 
   /// The name of the lint rule.
   static const rule = 'avoid_build_context_extensions';
@@ -82,7 +84,7 @@ class _Listener extends Listener {
     context.reportTokenRange(
       beginToken: beginToken,
       endToken: endToken,
-      message: 'Avoid using BuildContext extensions.',
+      message: 'Avoid using BuildContext extensions (context.${method.name}).',
       hint: 'Prefer using ${method.alternative} instead.',
     );
   }
